@@ -11,18 +11,46 @@ namespace prepForExz.DbMobed
 {
     using System;
     using System.Collections.Generic;
-    
+    using System.ComponentModel.DataAnnotations;
+
     public partial class Employees
     {
         public int EmployeeID { get; set; }
+
+        [Required(ErrorMessage = "Введите фамилию")]
+        [StringLength(50, MinimumLength = 2,
+            ErrorMessage = "Фамилия должна содержать от 2 до 50 символов")]
         public string LastName { get; set; }
+
+        [Required(ErrorMessage = "Введите имя")]
+        [StringLength(50, MinimumLength = 2,
+            ErrorMessage = "Имя должно содержать от 2 до 50 символов")]
         public string FirstName { get; set; }
+
+        [StringLength(50)]
         public string MiddleName { get; set; }
+
+        [Required(ErrorMessage = "Введите Email")]
+        [EmailAddress(ErrorMessage = "Некорректный Email")]
         public string Email { get; set; }
+
+
+        [Required(ErrorMessage = "Выберите статус")]
         public Nullable<int> StatusID { get; set; }
+
+        [Required(ErrorMessage = "Выберите специальность")]
         public Nullable<int> SpecialtyID { get; set; }
+
+        [Required(ErrorMessage = "Введите логин")]
+        [StringLength(20, MinimumLength = 4,
+            ErrorMessage = "Логин должен быть от 4 до 20 символов")]
         public string Login { get; set; }
+
+        [Required(ErrorMessage = "Введите пароль")]
+        [MinLength(6, ErrorMessage = "Пароль должен содержать минимум 6 символов")]
         public string Password { get; set; }
+
+        [Required(ErrorMessage = "Выберите фотографию")]
         public string PhotoPath { get; set; }
         public byte[] PhotoData { get; set; }
         public Nullable<int> Role { get; set; }

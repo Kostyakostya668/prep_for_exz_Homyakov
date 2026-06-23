@@ -21,25 +21,13 @@ namespace prepForExz
     /// </summary>
     public partial class MainWindow : Window
     {
-
-        List<Employees> employees;
+        public static Frame AppFrame;
 
         public MainWindow()
         {
             InitializeComponent();
+            AppFrame = MainFrame;
+            AppFrame.Navigate(new Pages.AuthPage());
         }
-
-        public void pososi()
-        {
-            ModelExEnt modelExEnt = new ModelExEnt();
-
-            employees = modelExEnt.Employees.ToList();
-
-            foreach (var item in employees)
-            {
-
-            }
-        }
-
     }
 }
